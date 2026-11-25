@@ -2,6 +2,8 @@
 
 #include "physics/math_utils.h"
 
+#include <algorithm>
+
 namespace physics::constraint {
 
 math::MatMN<6, 6> NonPenetration::get_inv_m() const {

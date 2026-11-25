@@ -78,6 +78,12 @@ function(setup_demo name folder include_assets)
     set_target_properties(${name} PROPERTIES
             RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${name}")
 
+    add_custom_command(TARGET ${name} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${PROJECT_SOURCE_DIR}/resources"
+            "$<TARGET_FILE_DIR:${name}>/resources"
+            VERBATIM)
+
     if (include_assets AND EXISTS "${CMAKE_SOURCE_DIR}/demos/${folder}/assets")
         add_custom_command(TARGET ${name} POST_BUILD
                 COMMAND ${CMAKE_COMMAND} -E remove_directory "$<TARGET_FILE_DIR:${name}>/assets"

@@ -1,5 +1,7 @@
 #include "sdl.h"
 
+#include "render/texture_loader.h"
+
 namespace engine {
 
 InitError SdlContext::init(const SdlSettings& settings) {
@@ -24,6 +26,28 @@ InitError SdlContext::init(const SdlSettings& settings) {
 
   window_.reset(raw_window);
   renderer_.reset(raw_renderer);
+
+  if (const char* base_path = SDL_GetBasePath()) {
+    if (auto icon = render::load_texture_file(std::string(base_path) + "resources/icon.png")) {
+      auto* surface = SDL_CreateSurfaceFrom(icon->width,
+                                            icon->height,
+                                            SDL_PIXELFORMAT_ARGB8888,
+                                            icon->data.data(),
+                                            icon->width * sizeof(uint32_t));
+      if (surface != nullptr) {
+        if (!SDL_SetWindowIcon(window_.get(), surface)) {
+          SDL_Log("Warning: Could not set window icon: %s", SDL_GetError());
+        }
+        SDL_DestroySurface(surface);
+      } else {
+        SDL_Log("Warning: Could not create icon surface: %s", SDL_GetError());
+      }
+    } else {
+      SDL_Log("Warning: Could not load window icon");
+    }
+  } else {
+    SDL_Log("Warning: Could not locate window icon: %s", SDL_GetError());
+  }
 
   if (settings.enable_v_sync) {
     if (!SDL_SetRenderVSync(renderer_.get(), 1)) {

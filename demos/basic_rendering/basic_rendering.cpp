@@ -20,8 +20,15 @@
 namespace {
 
 std::optional<scene::Entity> create_entity(const std::string& name) {
-  const auto mesh = render::load_obj_file(std::format("./assets/{0}.obj", name));
-  const auto texture = render::load_texture_file(std::format("./assets/{0}.png", name));
+  const char* base_path = SDL_GetBasePath();
+
+  if (base_path == nullptr) {
+    SDL_Log("Failed to locate assets: %s", SDL_GetError());
+    return {};
+  }
+
+  const auto mesh = render::load_obj_file(std::format("{}assets/{}.obj", base_path, name));
+  const auto texture = render::load_texture_file(std::format("{}assets/{}.png", base_path, name));
 
   if (!mesh.has_value()) {
     SDL_Log("Failed to load mesh for %s", name.data());
