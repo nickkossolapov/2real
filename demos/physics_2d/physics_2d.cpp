@@ -148,9 +148,10 @@ int main(int argc, char* argv[]) {
   // world.add_body(physics::Body{0.0f, 0.3f, 0.4f, physics::shape::Circle(5.0f), math::Vec2{15.0f, 18.0f}});
   //
 
-  world.add_body(physics::Body{0.0f, 0.3f, 0.4f, physics::shape::box(10.0f, 10.0f), math::Vec2{30.0f, 18.0f}});
+  world.add_body(physics::Body{0.0f, 0.3f, 0.4f, physics::shape::box(12.0f, 10.0f), math::Vec2{30.0f, 18.0f}});
   world.add_body(physics::Body{0.0f, 0.3f, 0.4f, physics::shape::box(10.0f, 10.0f), math::Vec2{20.0f, 18.0f}});
-  world.bodies()[1]->rotation = 0.1f;
+  world.add_body(physics::Body{0.0f, 0.3f, 0.4f, physics::shape::box(48.0f, 2.0f), math::Vec2{25.0f, 2.0f}});
+  world.bodies()[1]->rotation = -0.1f;
 
   auto update = [&world](const float dt, const input::InputState& input) { world.update(dt); };
 
@@ -180,8 +181,8 @@ int main(int argc, char* argv[]) {
       render_body(drawer, fb, *body, render::color::white);
     }
 
-    const auto maybe_contacts = test(*world.bodies()[0],
-                                     get<physics::shape::Polygon>(world.bodies()[0]->shape()),
+    const auto maybe_contacts = test(*world.bodies()[2],
+                                     get<physics::shape::Polygon>(world.bodies()[2]->shape()),
                                      *world.bodies()[1],
                                      std::get<physics::shape::Polygon>(world.bodies()[1]->shape()));
 
